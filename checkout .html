@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Checkout — Sun & Moon Couples Bracelets</title>
+<meta name="description" content="Secure checkout — pay online or choose COD (subject to availability). 7-day refund guarantee."/>
+<style>
+  :root{
+    --bg:#fbf8f6; --card:#fff; --primary:#b25841; --primary-600:#9a3f2f;
+    --muted:#6a6a6a; --radius:14px; --shadow-lg:0 20px 50px rgba(20,20,20,0.09);
+    --success:#2a7a2a; --danger:#c23a2b; --max-width:980px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --bounce-duration:900ms;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:linear-gradient(180deg,#fbf8f6 0%, #fff 100%);color:#222}
+  .wrap{max-width:var(--max-width);margin:28px auto;padding:20px}
+  .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff8e72);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 8px 22px rgba(0,0,0,0.06)}
+  .brand h1{font-size:1.05rem;color:var(--primary-600);margin:0}
+  .brand p{font-size:0.92rem;color:var(--muted);margin:0}
+
+  .grid{display:grid;grid-template-columns:1fr 380px;gap:22px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow-lg);border:1px solid rgba(0,0,0,0.02)}
+  .section-title{font-weight:800;color:var(--primary-600);margin-bottom:8px;font-size:1.05rem}
+  label{display:block;font-weight:700;margin-bottom:6px;font-size:0.92rem;color:#333}
+  input, textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #e8e6e5;background:transparent;font-size:1rem;outline:none}
+  input:focus,textarea:focus{box-shadow:0 6px 18px rgba(178,88,65,0.06);border-color:#ffb8a8}
+  textarea{min-height:100px;resize:vertical}
+
+  .row{display:flex;gap:12px}
+  .row .col{flex:1}
+
+  .methods{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .pay-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);cursor:pointer;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));transition:transform .18s,box-shadow .18s,border-color .18s}
+  .pay-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.06)}
+  .pay-card.selected{border-color:rgba(178,88,65,0.18);box-shadow:0 26px 60px rgba(178,88,65,0.06)}
+  .pay-card.disabled{opacity:0.52;pointer-events:none;transform:none;box-shadow:none;border-color:#eee}
+
+  .icon{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+  .icon.full{background:linear-gradient(135deg,var(--primary),#ff8e72)}
+  .icon.cod{background:linear-gradient(135deg,#e9eef2,#dfe9f5);color:#2a4d66}
+  .meta{flex:1}
+  .meta h4{margin:0;font-size:1rem}
+  .meta p{margin:4px 0 0;color:var(--muted);font-size:0.92rem}
+  .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:#fff6f5;border:1px solid #ffd9cf;color:#b33;font-weight:800;font-size:0.82rem}
+  .ribbon{font-weight:800;background:linear-gradient(90deg,#ffe6e0,#fff);padding:6px 10px;border-radius:999px;color:#b33;font-size:0.85rem;border:1px solid #ffd7cc}
+
+  .actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+  .btn{background:var(--primary);color:#fff;padding:12px 16px;border-radius:10px;border:none;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(178,88,65,0.12);transition:transform .12s}
+  .btn:focus{outline:3px solid rgba(178,88,65,0.16);outline-offset:3px}
+  .btn.secondary{background:#f4f4f4;color:#333;box-shadow:none;border:1px solid #e8e8e8}
+  .muted{color:var(--muted);font-size:0.92rem}
+
+  .price-box{position:relative;padding:18px;border-radius:12px;margin-bottom:10px;background:linear-gradient(180deg,#fff8f7,#fff);border:1px solid #ffe6df}
+  .price-big{font-size:1.9rem;font-weight:900;color:var(--primary-600);display:flex;align-items:center;justify-content:space-between}
+  .price-small{font-size:0.95rem;color:var(--muted);margin-top:6px}
+
+  .trusts{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+  .trusts img{height:36px}
+
+  .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,0.45);z-index:400;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+  .modal.active{opacity:1;visibility:visible}
+  .modal-card{background:var(--card);padding:18px;border-radius:12px;max-width:620px;width:92%;box-shadow:var(--shadow-lg);position:relative}
+  .close-x{position:absolute;right:12px;top:8px;font-size:20px;cursor:pointer;color:var(--muted)}
+
+  .intl-cod-note{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff7f6);border:1px solid #ffe9e2;color:#2b2b2b}
+  .intl-cod-note strong{display:block;color:var(--primary-600);margin-bottom:6px}
+
+  .cod-unavailable { margin-top:12px; padding:12px; border-radius:10px; background:#fff3f2; border:1px solid #ffd8d2; color:var(--danger); font-weight:800; }
+
+  /* ========== Sticky CTA ========== */
+  .sticky-order {
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%) translateY(140%);
+    bottom:22px;
+    z-index:800;
+    pointer-events:none;
+    transition:transform 360ms cubic-bezier(.2,.9,.2,1), opacity 200ms ease;
+    opacity:0;
+  }
+  .sticky-order.visible {
+    pointer-events:auto;
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+    animation: bounceIn var(--bounce-duration) ease;
+  }
+  @keyframes bounceIn {
+    0% { transform: translateX(-50%) translateY(140%) scale(0.98); }
+    40% { transform: translateX(-50%) translateY(-8px) scale(1.02); }
+    70% { transform: translateX(-50%) translateY(4px) scale(0.995); }
+    100% { transform: translateX(-50%) translateY(0) scale(1); }
+  }
+  .sticky-button {
+    display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--primary),var(--primary-600));color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 18px 40px rgba(178,88,65,0.18);border:none;font-weight:900;font-size:1rem;cursor:pointer;
+  }
+  .sticky-button:focus { outline:3px solid rgba(255,255,255,0.12); outline-offset:4px; }
+  .sticky-button .dot { width:10px;height:10px;border-radius:50%;background:#fff8f7;opacity:0.9; }
+
+  /* small responsiveness */
+  @media(max-width:640px){ .grid{grid-template-columns:1fr} .brand h1{font-size:1rem} .sticky-button { width:92%; padding:12px; } }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">S&M</div>
+      <div>
+        <h1>Checkout — Sun & Moon Couples Bracelets</h1>
+        <p class="muted">Secure checkout · 7-day refund · Fast processing</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: form -->
+      <div>
+        <div class="card" aria-labelledby="customer-details">
+          <div class="section-title" id="customer-details">Customer details</div>
+          <p class="muted" style="margin-bottom:12px">Fill accurate shipping details so we can confirm delivery and COD availability.</p>
+
+          <form id="order-form" onsubmit="return false;" autocomplete="on">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="e.g., Anil Kumar" required />
+
+            <div class="row" style="margin-top:6px">
+              <div class="col">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98xxxxxxxx" required />
+              </div>
+              <div class="col">
+                <label for="pincode">Pin / ZIP</label>
+                <input id="pincode" name="pincode" type="text" placeholder="110001" required aria-describedby="cod-status-area" />
+              </div>
+            </div>
+
+            <label for="email" style="margin-top:6px">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+
+            <label for="address" style="margin-top:6px">Delivery Address</label>
+            <textarea id="address" name="address" placeholder="House no, street, area, city, state" required></textarea>
+
+            <div style="margin-top:10px">
+              <label class="section-title">Payment method</label>
+              <p class="muted" style="margin-top:6px">Full prepaid is recommended for fastest processing. If COD is available for your pin, you may choose it.</p>
+
+              <!-- payment cards -->
+              <div class="methods" role="radiogroup" aria-label="Payment methods">
+                <div class="pay-card full-prepaid selected" data-method="prepaid_full" tabindex="0" role="radio" aria-checked="true" id="prepaid-card">
+                  <div class="icon full" aria-hidden="true">₹</div>
+                  <div class="meta">
+                    <h4>Pay ₹349 online — Full payment</h4>
+                    <p>Priority dispatch • Fast processing • Secure UPI / Card / Wallet</p>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                    <div class="ribbon" aria-hidden="true">Most secure</div>
+                    <div class="badge" title="Priority processing" aria-hidden="true">Priority</div>
+                  </div>
+                </div>
+
+                <div class="pay-card" data-method="cod" tabindex="0" role="radio" aria-checked="false" id="cod-card">
+                  <div class="icon cod" aria-hidden="true">COD</div>
+                  <div class="meta">
+                    <h4>Cash on Delivery (subject to availability)</h4>
+                    <p>We will verify COD availability based on your pin code. If COD is unavailable, you will be asked to pay ₹349 online.</p>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="badge" style="background:#eef6ff;color:#215a86;border:1px solid #dcecff" aria-hidden="true">Info</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- immediate pincode status area -->
+              <div id="cod-status-area" aria-live="polite" style="margin-top:10px"></div>
+
+              <!-- International COD trust line -->
+              <div class="intl-cod-note" style="margin-top:12px;">
+                <strong>Ordering from outside India?</strong>
+                <div>Choose "Cash on Delivery" and our international support team will contact you to arrange payment and delivery securely. If COD is unavailable, please pay ₹349 online to confirm the order immediately.</div>
+              </div>
+            </div>
+
+            <!-- action -->
+            <div class="actions" style="margin-top:14px">
+              <button id="continue-btn" class="btn" type="button" aria-label="Continue to payment, pay ₹349">Continue — Pay ₹349</button>
+              <button id="save-later" class="btn secondary" type="button" aria-label="Save draft locally">Save draft</button>
+              <div style="flex:1;text-align:right" class="muted">Amount due now: <strong>₹349</strong></div>
+            </div>
+
+            <div id="form-feedback" style="margin-top:10px;font-weight:800;color:#c23a2b" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT: price & trust -->
+      <div>
+        <div class="card">
+          <div class="price-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:0.95rem;color:var(--muted)">You are buying</div>
+                <div style="font-weight:900;margin-top:6px">Sun & Moon Couples Bracelets</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:0.95rem;color:var(--muted);text-decoration:line-through">₹1,200</div>
+                <div style="font-weight:900;font-size:1.6rem;color:var(--primary-600)">₹349</div>
+                <div style="font-size:0.92rem;color:var(--muted);margin-top:6px">(~USD $4.20)</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="price-small">Original MRP ₹1,200 — instant discount applied</div>
+
+            <div class="trusts" aria-hidden="false">
+              <img src="https://i.imgur.com/M5bRFgm.png" alt="Secure Payment" />
+              <img src="https://i.imgur.com/mQ6YpQF.png" alt="SSL Secure" />
+              <img src="https://i.imgur.com/JFf5vDC.png" alt="Money Back Guarantee" />
+              <div style="flex:1"></div>
+              <div style="font-weight:800;color:var(--primary-600)">Ships within 24 hours</div>
+            </div>
+
+            <div style="margin-top:12px;padding:12px;border-radius:10px;background:#f7fff7;border:1px solid #e6f6e6;color:var(--success);font-weight:800">
+              7-day refund guaranteed — simple returns & quick processing.
+            </div>
+
+            <div style="margin-top:10px;font-size:0.92rem;color:var(--muted)">Payments handled securely by Cashfree. Replace placeholder links with server-generated payment links in production for order verification.</div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div style="display:flex;gap:8px">
+            <a class="btn secondary" href="tel:+911234567890" aria-label="Call support">Call Us</a>
+            <a class="btn secondary" href="https://wa.me/911234567890" target="_blank" rel="noopener" aria-label="WhatsApp support">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Order Now (hidden until COD unavailable) -->
+  <div class="sticky-order" id="sticky-order" aria-hidden="true" role="region" aria-label="Order now section">
+    <button id="sticky-order-btn" class="sticky-button" aria-label="Order now — Pay ₹349 online" tabindex="-1">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Order Now — Pay ₹349</span>
+    </button>
+  </div>
+
+  <!-- COD Modal (if COD unavailable and user tries COD) -->
+  <div class="modal" id="cod-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cod-title">
+      <span class="close-x" id="cod-close">&times;</span>
+      <h3 id="cod-title" style="color:var(--danger);margin-bottom:6px">Cash on Delivery not available for this pin code</h3>
+      <p class="muted">We couldn't enable COD for your area. To confirm your order instantly, please pay ₹349 online.</p>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button id="modal-pay-full" class="btn" style="min-width:160px" aria-label="Pay ₹349 online">Pay ₹349 Online — Full</button>
+        <button id="modal-go-back" class="btn secondary" style="min-width:160px" aria-label="Go back to edit details">Go back to details</button>
+      </div>
+
+      <div style="margin-top:12px;font-size:0.95rem;color:var(--muted)">
+        <strong>Secure payment by Cashfree.</strong> You will be redirected to a secure page to complete payment. After success, your order will be confirmed.
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ================= Checkout JS with Sticky CTA logic ================= */
+/* - COD availability check by pincode (client-side demo list) */
+/* - Show sticky "Order Now" button (bounce) when COD unavailable */
+/* - Sticky button accessible (keyboard + focusable when visible) */
+/* - Continue button accessible and mirrors sticky behavior for prepaid full */
+/* - No partial payments; prepaid full prioritized */
+
+(function(){
+
+  // Cashfree placeholder link — replace with production server-created link
+  const CASHFREE_FULL = 'https://payments.cashfree.com/forms?code=655C';
+
+  // Demo COD availability list (client-side). Replace with server API in production.
+  const COD_AVAILABLE_PINCODES = new Set([
+    '110001','110002','400001','400002','560001','560002','600001','600002','700001','700002','380001','380002'
+  ]);
+
+  // Elements
+  const payCards = Array.from(document.querySelectorAll('.pay-card'));
+  const fullCard = document.getElementById('prepaid-card');
+  const codCard = document.getElementById('cod-card');
+  const pincodeEl = document.getElementById('pincode');
+  const codStatusArea = document.getElementById('cod-status-area');
+  const continueBtn = document.getElementById('continue-btn');
+  const formFeedback = document.getElementById('form-feedback');
+  const modal = document.getElementById('cod-modal');
+  const modalClose = document.getElementById('cod-close');
+  const btnModalPayFull = document.getElementById('modal-pay-full');
+  const btnModalGoBack = document.getElementById('modal-go-back');
+
+  const stickyOrder = document.getElementById('sticky-order');
+  const stickyBtn = document.getElementById('sticky-order-btn');
+
+  // Keyboard accessibility: sticky button activation via Enter/Space
+  stickyBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      stickyBtn.click();
+    }
+  });
+
+  let selectedMethod = 'prepaid_full';
+  fullCard.classList.add('selected');
+  payCards.forEach(c => c.setAttribute('aria-checked', c.classList.contains('selected') ? 'true' : 'false'));
+
+  function selectCard(cardEl) {
+    if (!cardEl || cardEl.classList.contains('disabled')) return;
+    payCards.forEach(c=> c.classList.remove('selected'));
+    cardEl.classList.add('selected');
+    selectedMethod = cardEl.getAttribute('data-method');
+    payCards.forEach(c=> c.setAttribute('aria-checked', c===cardEl ? 'true' : 'false'));
+  }
+
+  payCards.forEach(card=>{
+    card.addEventListener('click', ()=> {
+      if (card.classList.contains('disabled')) return;
+      selectCard(card);
+    });
+    card.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if(!card.classList.contains('disabled')) selectCard(card); }
+    });
+  });
+
+  // Pincode check
+  function normalizePin(pin){ return String(pin||'').trim(); }
+  function checkPincodeAvailability(pin) {
+    if (!pin) return false;
+    pin = normalizePin(pin);
+    if (!/^[0-9A-Za-z]{3,10}$/.test(pin)) return false;
+    return COD_AVAILABLE_PINCODES.has(pin);
+  }
+
+  function disableCodUI(reason) {
+    codCard.classList.add('disabled');
+    // hide COD selection if selected
+    if (selectedMethod === 'cod') selectCard(fullCard);
+    // show sticky CTA
+    showStickyCTA();
+    // show message area
+    codStatusArea.innerHTML = '';
+    const note = document.createElement('div');
+    note.className = 'cod-unavailable';
+    note.innerHTML = reason || 'Cash on Delivery is not available for this pin code. Please pay ₹349 online now to confirm your order.';
+    codStatusArea.appendChild(note);
+  }
+
+  function enableCodUI() {
+    codCard.classList.remove('disabled');
+    codStatusArea.innerHTML = '';
+    const ok = document.createElement('div');
+    ok.className = 'muted';
+    ok.style.color = 'var(--success)';
+    ok.innerHTML = 'Good news — Cash on Delivery <strong>may</strong> be available for your area. You can choose COD at checkout.';
+    codStatusArea.appendChild(ok);
+    hideStickyCTA();
+  }
+
+  function updateCodStatusUI(pin) {
+    const n = normalizePin(pin);
+    if (!n) {
+      codCard.classList.remove('disabled');
+      codStatusArea.innerHTML = '';
+      const hint = document.createElement('div');
+      hint.className = 'muted';
+      hint.textContent = 'Enter pin code to check COD availability.';
+      codStatusArea.appendChild(hint);
+      hideStickyCTA();
+      return;
+    }
+    const available = checkPincodeAvailability(n);
+    if (available) enableCodUI();
+    else disableCodUI();
+  }
+
+  // Show/hide sticky CTA
+  function showStickyCTA() {
+    if (!stickyOrder.classList.contains('visible')) {
+      stickyOrder.classList.add('visible');
+      stickyOrder.setAttribute('aria-hidden','false');
+      // make sticky button keyboard focusable
+      stickyBtn.setAttribute('tabindex','0');
+      // focus the sticky button so keyboard users get immediate access
+      setTimeout(()=> stickyBtn.focus(), 300);
+    }
+  }
+  function hideStickyCTA() {
+    if (stickyOrder.classList.contains('visible')) {
+      stickyOrder.classList.remove('visible');
+      stickyOrder.setAttribute('aria-hidden','true');
+      stickyBtn.setAttribute('tabindex','-1');
+    }
+  }
+
+  // Run pincode check on input (debounced)
+  let pTimeout = null;
+  pincodeEl.addEventListener('input', (e)=>{
+    clearTimeout(pTimeout);
+    pTimeout = setTimeout(()=> updateCodStatusUI(e.target.value), 500);
+  });
+  pincodeEl.addEventListener('blur', (e)=> updateCodStatusUI(e.target.value));
+
+  // init
+  updateCodStatusUI(pincodeEl.value || '');
+
+  // Basic form helpers
+  function getFormData(){
+    return {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      pincode: document.getElementById('pincode').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      method: selectedMethod
+    };
+  }
+  function validateBasics(data){
+    if(!data.name || !data.phone || !data.pincode || !data.address) return {ok:false,msg:'Please fill name, phone, pincode and address.'};
+    if(!/^[0-9+\- ]{6,20}$/.test(data.phone)) return {ok:false,msg:'Enter a valid phone number.'};
+    if(!/^[0-9A-Za-z\- ]{3,12}$/.test(data.pincode)) return {ok:false,msg:'Enter a valid pin / ZIP code.'};
+    return {ok:true};
+  }
+
+  // Continue button behavior
+  continueBtn.addEventListener('click', ()=> handleContinue(false));
+  // allow keyboard for continue (Enter/Space already works for button)
+
+  // Sticky button mirrors continue (prepaid)
+  stickyBtn.addEventListener('click', (e) => {
+    // treat as "pay now full"
+    handleContinue(true);
+  });
+
+  function handleContinue(fromSticky=false){
+    formFeedback.textContent = '';
+    const data = getFormData();
+    const valid = validateBasics(data);
+    if(!valid.ok){ formFeedback.style.color = '#c23a2b'; formFeedback.textContent = valid.msg; return; }
+
+    const codAvailable = checkPincodeAvailability(data.pincode);
+
+    if (selectedMethod === 'prepaid_full') {
+      // redirect to Cashfree full payment
+      window.open(CASHFREE_FULL, '_blank', 'noopener');
+      formFeedback.style.color = '#2a7a2a';
+      formFeedback.textContent = 'Redirecting to secure payment...';
+      return;
+    }
+
+    if (selectedMethod === 'cod') {
+      if (!codAvailable) {
+        // COD unavailable: show modal forcing user to pay full or go back
+        openModal();
+        return;
+      } else {
+        // COD available: confirm order (demo)
+        alert('COD confirmed for your pin code. Our team will contact you to finalize delivery/payment. (demo)');
+        return;
+      }
+    }
+  }
+
+  // Modal controls
+  function openModal(){ modal.classList.add('active'); modal.setAttribute('aria-hidden','false'); }
+  function closeModal(){ modal.classList.remove('active'); modal.setAttribute('aria-hidden','true'); }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if (e.target === modal) closeModal(); });
+
+  btnModalPayFull.addEventListener('click', ()=>{
+    const data = getFormData();
+    const v = validateBasics(data);
+    if(!v.ok){ alert(v.msg); return; }
+    window.open(CASHFREE_FULL, '_blank', 'noopener');
+    closeModal();
+  });
+  btnModalGoBack.addEventListener('click', ()=> closeModal());
+
+  // Save draft behavior
+  document.getElementById('save-later').addEventListener('click', ()=>{
+    const d = getFormData();
+    localStorage.setItem('sm_checkout_draft', JSON.stringify(d));
+    alert('Draft saved locally — come back to complete the order.');
+  });
+
+  // Prefill draft
+  (function prefill(){
+    try{
+      const raw = localStorage.getItem('sm_checkout_draft');
+      if(!raw) return;
+      const data = JSON.parse(raw);
+      if(data.name) document.getElementById('name').value = data.name;
+      if(data.phone) document.getElementById('phone').value = data.phone;
+      if(data.pincode) { document.getElementById('pincode').value = data.pincode; updateCodStatusUI(data.pincode); }
+      if(data.email) document.getElementById('email').value = data.email;
+      if(data.address) document.getElementById('address').value = data.address;
+      if(data.method){
+        const match = document.querySelector(`.pay-card[data-method="${data.method}"]`);
+        if(match && !match.classList.contains('disabled')) selectCard(match);
+      }
+    }catch(e){}
+  })();
+
+  // Expose helper for debugging
+  window.__codAvailable = (pin)=> checkPincodeAvailability(pin);
+
+  // when COD is set to disabled via pincode check, sticky CTA is shown inside disableCodUI()
+  // ensure sticky button is focus-accessible when visible
+})();
+</script>
+</body>
+</html>

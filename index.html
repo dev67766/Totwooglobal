@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sun & Moon Couples Bracelets</title>
+    <style>
+        /* CSS variables for easy theming */
+        :root {
+            --bg-color: #f7f3f1;
+            --text-color: #333;
+            --primary-color: #b25841; /* A soft, warm red */
+            --secondary-color: #6a6a6a;
+            --highlight-color: #a05a40;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --modal-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        * { box-sizing: border-box; margin:0; padding:0; }
+        html, body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+        .product-hero { display:flex; flex-direction:column; gap:24px; padding:40px 0; }
+        @media (min-width:768px) { .product-hero { flex-direction:row; align-items:flex-start; padding:60px 0; } }
+
+        .media-gallery { width:100%; position:relative; }
+        @media (min-width:768px) { .media-gallery { width:55%; position:sticky; top:20px; padding:10px; } }
+
+        .hero-media-main { width:100%; border-radius:var(--border-radius); box-shadow:var(--shadow); aspect-ratio:16/9; object-fit:cover; }
+
+        .hero-media-thumbnails { display:flex; gap:12px; margin-top:12px; overflow-x:auto; padding-bottom:10px; }
+        .thumbnail { width:80px; height:80px; border-radius:8px; object-fit:cover; cursor:pointer; border:2px solid transparent; transition: border-color .2s, transform .2s; }
+        .thumbnail.active, .thumbnail:hover { border-color:var(--primary-color); transform:scale(1.05); }
+
+        .product-details { width:100%; padding:20px; background:var(--card-bg); border-radius:var(--border-radius); box-shadow:var(--shadow); }
+        @media (min-width:768px) { .product-details { width:45%; padding:40px; } }
+
+        .product-title { font-size:2.2em; margin-bottom:8px; color:var(--primary-color); }
+
+        .price-section { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+        .price-full { font-size:1.8em; font-weight:bold; color:var(--text-color); }
+        .price-full .usd-price { font-size:0.7em; color:var(--secondary-color); margin-left:8px; }
+
+        .price-reserve-info { display:flex; align-items:center; gap:12px; font-size:1.1em; color:var(--primary-color); }
+        .price-reserve-info span { font-weight:bold; }
+        .price-reserve-info .small-text { font-size:0.8em; color:var(--secondary-color); }
+
+        .cta-button { display:block; width:100%; padding:16px; background-color:var(--primary-color); color:#fff; text-align:center; font-size:1.4em; font-weight:bold; border-radius:var(--border-radius); text-decoration:none; transition:transform .2s, background-color .2s; border:none; cursor:pointer; }
+        .cta-button:hover { transform:scale(1.02); background-color:var(--highlight-color); }
+
+        .stock-left { text-align:center; color:var(--secondary-color); font-size:0.9em; margin-top:12px; }
+
+        .countdown-timer { text-align:center; background:#fcebeb; color:#d9534f; padding:10px; border-radius:var(--border-radius); font-weight:bold; margin-bottom:24px; }
+
+        .product-description, .customer-reviews, .customer-videos, .trust-policy { padding:40px 0; }
+        .section-title { font-size:2em; margin-bottom:24px; text-align:center; color:var(--primary-color); }
+
+        .bullets ul { list-style-type:'🌙 '; margin-left:20px; line-height:1.6; }
+        .paragraphs p { margin-bottom:16px; line-height:1.6; }
+
+        .video-grid { display:flex; overflow-x:auto; gap:16px; padding-bottom:20px; scrollbar-width:thin; scrollbar-color:var(--primary-color) var(--card-bg); }
+        .video-wrapper { flex-shrink:0; width:280px; position:relative; cursor:pointer; }
+        .video-thumbnail { width:100%; border-radius:var(--border-radius); object-fit:cover; box-shadow:var(--shadow); transition:transform .2s; aspect-ratio:9/16; }
+        .video-wrapper:hover .video-thumbnail { transform:translateY(-5px); }
+        .play-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:60px; height:60px; background:rgba(0,0,0,.6); border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:.8; transition:opacity .2s; }
+        .play-icon svg { fill:#fff; width:30px; height:30px; }
+
+        .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+        .review-card { background:var(--card-bg); padding:20px; border-radius:var(--border-radius); box-shadow:var(--shadow); transition:transform .2s; }
+        .review-card:hover { transform:translateY(-5px); }
+        .review-header { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+        .reviewer-photo { width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid var(--primary-color); }
+        .stars { color:#ffc107; font-size:1.2em; }
+
+        .trust-policy { text-align:center; padding:20px 0; border-top:1px solid #ddd; border-bottom:1px solid #ddd; margin-top:40px; }
+        .trust-policy h3 { color:var(--primary-color); margin-bottom:10px; font-size:1.5em; }
+        .trust-policy p { color:var(--secondary-color); font-size:0.9em; }
+
+        .modal { display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; background:var(--modal-bg); justify-content:center; align-items:center; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; }
+        .modal.is-visible { display:flex; opacity:1; visibility:visible; }
+        .modal-content { background:var(--card-bg); padding:30px; border-radius:var(--border-radius); width:90%; max-width:700px; transform:translateY(-50px); transition:transform .3s, opacity .3s; position:relative; }
+        .modal.is-visible .modal-content { transform:translateY(0); }
+        .modal-close { position:absolute; top:10px; right:15px; font-size:2em; cursor:pointer; color:var(--secondary-color); line-height:1; }
+
+        /* FOMO */
+        .fomo-popup-container { position:fixed; top:20px; right:20px; z-index:50; pointer-events:none; }
+        .fomo-popup { background:var(--card-bg); border-radius:var(--border-radius); box-shadow:var(--shadow); padding:12px; display:flex; align-items:center; gap:12px; opacity:0; transform:translateX(120%); animation-duration:.5s; animation-timing-function:ease-out; animation-fill-mode:forwards; pointer-events:auto; max-width:320px; }
+        .fomo-popup.slide-in { animation-name: slideIn; }
+        .fomo-popup.slide-out { animation-name: slideOut; }
+        .fomo-popup.bounce-in { animation-name:bounceIn; animation-duration:.8s; }
+        @keyframes slideIn { from{ transform:translateX(120%); opacity:0 } to{ transform:translateX(0); opacity:1 } }
+        @keyframes slideOut { from{ transform:translateX(0); opacity:1 } to{ transform:translateX(120%); opacity:0 } }
+        @keyframes bounceIn { 0%,20%,50%,80%,100%{ transform:translateX(0) } 40%{ transform:translateX(-30px) } 60%{ transform:translateX(-15px) } }
+        .fomo-popup img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+        .fomo-text { font-size:.92em; color:var(--text-color); }
+        .fomo-meta { font-size:.8em; color:var(--secondary-color); }
+
+        .sticky-cta { position:fixed; bottom:0; left:0; width:100%; background:var(--card-bg); box-shadow:0 -2px 10px rgba(0,0,0,.1); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; z-index:20; animation: slideUp .5s ease-out forwards; }
+        @keyframes slideUp { from{ transform:translateY(100%) } to{ transform:translateY(0) } }
+        .sticky-cta-price { font-size:1.2em; font-weight:bold; }
+        .muted { color:var(--secondary-color); font-size:.9em; }
+
+        /* small enable-sound button */
+        #enable-sound { position:fixed; bottom:90px; right:16px; z-index:999; background:var(--primary-color); color:#fff; border:none; padding:10px 12px; border-radius:10px; box-shadow:var(--shadow); cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="product-hero">
+            <div class="media-gallery">
+                <img id="hero-main-media" class="hero-media-main" src="https://i.supaimg.com/35b6926b-3f98-4adc-81bf-10a15d3501fa.gif" alt="Sun & Moon Couples Bracelets" />
+                <div id="media-thumbnails" class="hero-media-thumbnails">
+                    <img class="thumbnail active" src="https://i.supaimg.com/a1bfa8d0-9729-44c6-8297-5174bdac18c4.jpg" data-src="https://i.supaimg.com/a1bfa8d0-9729-44c6-8297-5174bdac18c4.jpg" alt="Product photo 1" />
+                    <img class="thumbnail" src="https://i.supaimg.com/acbf3411-1d94-42e1-950b-90d59d39bfec.jpg" data-src="https://i.supaimg.com/acbf3411-1d94-42e1-950b-90d59d39bfec.jpg" alt="Product photo 2" />
+                    <img class="thumbnail" src="https://i.supaimg.com/75068be3-3b55-4ba0-bd2c-b2204bb698f2.png" data-src="https://i.supaimg.com/75068be3-3b55-4ba0-bd2c-b2204bb698f2.png" alt="Product photo 3" />
+                </div>
+            </div>
+
+            <div class="product-details">
+                <div class="countdown-timer" id="countdown-timer">
+                    Limited Time Offer! Only <span id="timer">12:00</span> left at this price!
+                </div>
+
+                <h1 class="product-title">Sun & Moon Couples Bracelets</h1>
+
+                <div class="price-section">
+                    <div class="price-full">
+                        <span class="inr-price">INR ₹649</span>
+                        <span class="usd-price">USD $7.99</span>
+                    </div>
+                    <div class="price-reserve-info">
+                        <span class="reserve-price">Reserve for ₹199</span>
+                        <span class="small-text">Pay now to reserve; remaining on COD delivery.</span>
+                    </div>
+                </div>
+
+                <!-- Cashfree link added to both CTAs. Replace with your actual Cashfree payment URL -->
+                <a href="https://payments.cashfree.com/forms?code=655C" class="cta-button" id="reserve-cta" target="_blank" rel="noopener">Reserve Now for ₹199</a>
+                <div class="stock-left" id="stock-left">Only <span id="stock-counter">42</span> bracelets left!</div>
+                <p class="cod-link" id="cod-link">How COD Works</p>
+            </div>
+        </section>
+
+        <hr />
+
+        <section class="product-description">
+            <div class="container">
+                <h2 class="section-title">A Bond as Timeless as the Cosmos</h2>
+                <div class="paragraphs">
+                    <p>Celebrate your unique connection with our exclusive <strong>Sun & Moon Couples Bracelets</strong>. Crafted with precision and passion, these bracelets are more than just jewelry—they are a symbol of two souls forever intertwined, each complementing the other like the Sun and the Moon.</p>
+                    <p>The Sun bracelet, with its brilliant gold accents, represents vitality and light, while the Moon bracelet, with its deep obsidian beads, embodies calm and serenity. Together, they create a perfect balance, a testament to a love that is both dynamic and peaceful.</p>
+                </div>
+                <div class="bullets">
+                    <ul>
+                        <li><strong>Elegant & Meaningful Design:</strong> Each bracelet features a hand-polished celestial charm.</li>
+                        <li><strong>Adjustable Fit:</strong> Designed with a comfortable, adjustable cord to fit any wrist size.</li>
+                        <li><strong>Premium Materials:</strong> Made with high-quality, durable materials that are gentle on the skin.</li>
+                        <li><strong>The Perfect Gift:</strong> Arrives in a beautiful, ready-to-gift box, perfect for anniversaries, birthdays, or just because.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr />
+<section class="customer-videos">
+  <div class="container">
+    <h2 class="section-title">Hear from Our Happy Couples</h2>
+    <div class="video-grid" id="video-grid">
+
+      <!-- 1st Video -->
+      <div class="video-wrapper">
+        <iframe width="100%" height="315"
+          src="https://www.youtube.com/embed/xDCoGodJcDY"
+          title="Customer video 1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- 2nd Video -->
+      <div class="video-wrapper">
+        <iframe width="100%" height="315"
+          src="https://www.youtube.com/embed/O0gN4D86-vo"
+          title="Customer video 2"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- 3rd Video -->
+      <div class="video-wrapper">
+        <iframe width="100%" height="315"
+          src="https://www.youtube.com/embed/WTswWy8RNg4"
+          title="Customer video 3"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.customer-videos {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+.customer-videos .section-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+.video-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.video-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+}
+</style>
+
+
+  
+
+  
+  
+
+        <hr />
+
+        <section class="customer-reviews">
+            <div class="container">
+                <h2 class="section-title">Customer Reviews</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            
+                            <div class="reviewer-info">
+                                <h4>Priya & Arjun</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Absolutely love these! The quality is amazing and they look so elegant. It's the perfect way to show our connection."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            
+                            <div class="reviewer-info">
+                                <h4>Sana & Rahul</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Fast delivery and the packaging was so cute. My partner loved it."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            
+                            <div class="reviewer-info">
+                                <h4>Ankit & Meera</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Great value for money. The bracelet feels premium and fits well."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr />
+
+        <section class="trust-policy">
+            <div class="container">
+                <h3>Trusted Seller • Fast Shipping • 30-day Return</h3>
+                <p class="muted">We guarantee genuine materials and secure packaging. Orders processed within 24 hours.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOMO container -->
+    <div class="fomo-popup-container" id="fomo-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Enable sound quick button (visible until used) -->
+    <button id="enable-sound" title="Enable sound for popups">Enable Sound 🔊</button>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <div class="sticky-cta-price">₹199 Reserve</div>
+        <!-- Cashfree link here too -->
+        <a class="cta-button" id="sticky-buy" href="https://payments.cashfree.com/forms?code=655C" target="_blank" rel="noopener">Reserve Now</a>
+    </div>
+
+    <!-- Video modal -->
+    <div class="modal" id="video-modal" aria-hidden="true">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close">&times;</span>
+            <video id="modal-video" controls style="width:100%; border-radius:12px; background:#000;"></video>
+        </div>
+    </div>
+
+    <script>
+    /*****************************************************
+     * Full JS: thumbnails, video modal, robust countdown,
+     * FOMO popups with audio (resumes on user gesture),
+     * stock decrement, and small accessibility touches.
+     *****************************************************/
+    (function () {
+        /* ---------------- thumbnails ---------------- */
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const hero = document.getElementById('hero-main-media');
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbnails.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                const src = thumb.getAttribute('data-src') || thumb.src;
+                hero.src = src;
+            });
+        });
+
+        /* ---------------- video modal ---------------- */
+        const videoWrappers = document.querySelectorAll('.video-wrapper');
+        const modal = document.getElementById('video-modal');
+        const modalVideo = document.getElementById('modal-video');
+        const modalClose = document.getElementById('modal-close');
+        videoWrappers.forEach(vw => {
+            vw.addEventListener('click', () => {
+                const src = vw.dataset.videoSrc;
+                if (!src) return;
+                modalVideo.src = src;
+                modal.classList.add('is-visible');
+                modal.setAttribute('aria-hidden', 'false');
+                modalVideo.play().catch(()=>{}); // play if allowed
+            });
+        });
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('is-visible');
+            modal.setAttribute('aria-hidden', 'true');
+            try { modalVideo.pause(); } catch(e){}
+            modalVideo.src = '';
+        });
+        modal.addEventListener('click', (e) => { if (e.target === modal) modalClose.click(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-visible')) modalClose.click(); });
+
+        /* ---------------- robust countdown ---------------- */
+        (function countdownBlock() {
+            const timerEl = document.getElementById('timer');
+            if (!timerEl) { console.error('Timer element #timer not found'); return; }
+            const DURATION_SECONDS = 12 * 60; // 12 minutes
+            let endTime = Date.now() + DURATION_SECONDS * 1000;
+
+            function formatTimeSeconds(totalSec) {
+                if (totalSec < 0) totalSec = 0;
+                const mm = Math.floor(totalSec / 60).toString().padStart(2, '0');
+                const ss = Math.floor(totalSec % 60).toString().padStart(2, '0');
+                return `${mm}:${ss}`;
+            }
+
+            function updateOnce() {
+                const remainingMs = endTime - Date.now();
+                const remainingSec = Math.ceil(remainingMs / 1000);
+                timerEl.textContent = formatTimeSeconds(remainingSec);
+                if (remainingMs <= 0) {
+                    // Reset to another 12 minutes (or change logic to stop)
+                    endTime = Date.now() + DURATION_SECONDS * 1000;
+                }
+            }
+
+            updateOnce();
+            setInterval(updateOnce, 1000);
+            console.log('Countdown started — duration', DURATION_SECONDS, 'seconds');
+        })();
+
+        /* ---------------- stock ---------------- */
+        const stockCounterEl = document.getElementById('stock-counter');
+        let stock = parseInt(stockCounterEl.textContent, 10) || 42;
+        function updateStockDisplay() {
+            stockCounterEl.textContent = stock;
+            const stockLeft = document.getElementById('stock-left');
+            if (stock <= 10) stockLeft.classList.add('muted');
+            else stockLeft.classList.remove('muted');
+        }
+        updateStockDisplay();
+
+        /* ---------------- FOMO with audio ---------------- */
+        const fomoContainer = document.getElementById('fomo-container');
+        const firstNames = ['Aarav','Vivaan','Neha','Priya','Arjun','Sana','Rohan','Kiran','Ananya','Ritu','Vikram','Isha','Kunal','Meera','Dev','Rhea','Kabir','Simran'];
+        const indianCities = ['Mumbai','Delhi','Bengaluru','Kolkata','Chennai','Hyderabad','Pune','Jaipur','Lucknow','Ahmedabad','Surat','Indore'];
+        const intlPlaces = ['USA','UK','UAE','Australia','Canada','Germany','France','Singapore','Netherlands','Italy'];
+        const productThumbs = ['assets/thumb1.jpg','assets/thumb2.jpg','assets/thumb3.jpg'];
+
+        // WebAudio context
+        let audioCtx = null;
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.warn('AudioContext not available:', e);
+                }
+            }
+            // resume if suspended
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(()=>{});
+            }
+        }
+
+        // simple chime that will play after user gesture unlock (or resume)
+        function playChime() {
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.value = 880;
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                g.gain.setValueAtTime(0, now);
+                g.gain.linearRampToValueAtTime(0.12, now + 0.01);
+                o.start(now);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                o.stop(now + 0.95);
+            } catch (err) {
+                console.warn('playChime failed', err);
+            }
+        }
+
+        // create popup DOM
+        function createFomoPopup({name, place, isIndia, thumb}) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'fomo-popup slide-in';
+            wrapper.setAttribute('role', 'status');
+
+            const img = document.createElement('img');
+            img.alt = 'buyer';
+            img.src = thumb || productThumbs[Math.floor(Math.random()*productThumbs.length)] || 'assets/thumb1.jpg';
+
+            const textWrap = document.createElement('div');
+            textWrap.style.display = 'flex';
+            textWrap.style.flexDirection = 'column';
+
+            const mainText = document.createElement('div');
+            mainText.className = 'fomo-text';
+            mainText.textContent = `${name} bought Sun & Moon Bracelets`;
+
+            const metaText = document.createElement('div');
+            metaText.className = 'fomo-meta';
+            metaText.textContent = isIndia ? `${place}, India • just now` : `${place} • international`;
+
+            textWrap.appendChild(mainText);
+            textWrap.appendChild(metaText);
+            wrapper.appendChild(img);
+            wrapper.appendChild(textWrap);
+
+            wrapper.addEventListener('click', () => hidePopup(wrapper, true));
+            return wrapper;
+        }
+
+        function hidePopup(el, immediate) {
+            el.classList.remove('slide-in');
+            el.classList.add('slide-out');
+            setTimeout(() => { try { el.remove(); } catch(e){} }, immediate ? 300 : 800);
+        }
+
+        function randomBuyerEvent(isIndia) {
+            const name = firstNames[Math.floor(Math.random()*firstNames.length)];
+            const place = isIndia ? indianCities[Math.floor(Math.random()*indianCities.length)] : intlPlaces[Math.floor(Math.random()*intlPlaces.length)];
+            const thumb = productThumbs[Math.floor(Math.random()*productThumbs.length)];
+            return {name, place, isIndia, thumb};
+        }
+
+        function showBuyerPopup(eventData, lifetime = 4500) {
+            // create and insert popup
+            const popup = createFomoPopup(eventData);
+            fomoContainer.appendChild(popup);
+
+            // try to play sound
+            playChime();
+
+            // decrement stock but keep minimum 1
+            if (stock > 1) {
+                // reduce 1 or sometimes 2
+                const reduce = Math.random() < 0.7 ? (Math.floor(Math.random()*2)+1) : 1;
+                stock = Math.max(1, stock - reduce);
+            } else stock = 1;
+            updateStockDisplay();
+
+            // auto hide
+            setTimeout(() => { hidePopup(popup); }, lifetime);
+        }
+
+        let fomoTimerRef = null;
+        function startFomoSchedule() {
+            // initial quick popups
+            showBuyerPopup(randomBuyerEvent(true));
+            setTimeout(()=> showBuyerPopup(randomBuyerEvent(false)), 1500);
+
+            function scheduleNext() {
+                const delay = 4000 + Math.floor(Math.random()*9000); // 4s - 13s
+                fomoTimerRef = setTimeout(() => {
+                    const isIndia = Math.random() < 0.7;
+                    showBuyerPopup(randomBuyerEvent(isIndia));
+                    scheduleNext();
+                }, delay);
+            }
+            scheduleNext();
+        }
+
+        // Ensure audio on first user interaction
+        function unlockAudioOnGesture() {
+            function unlock() {
+                ensureAudioContext();
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(()=>{});
+                }
+                // play tiny silent buffer to unlock mobile browsers
+                try {
+                    const buf = audioCtx.createBuffer(1,1,22050);
+                    const src = audioCtx.createBufferSource();
+                    src.buffer = buf;
+                    src.connect(audioCtx.destination);
+                    src.start(0);
+                } catch(e){}
+                window.removeEventListener('click', unlock);
+                window.removeEventListener('touchstart', unlock);
+                // hide enable-sound button after unlocking
+                const btn = document.getElementById('enable-sound');
+                if (btn) btn.style.display = 'none';
+            }
+            window.addEventListener('click', unlock, {once:true});
+            window.addEventListener('touchstart', unlock, {once:true});
+        }
+
+        // wire enable-sound button
+        const enableSoundBtn = document.getElementById('enable-sound');
+        if (enableSoundBtn) {
+            enableSoundBtn.addEventListener('click', () => {
+                ensureAudioContext();
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(()=>{});
+                }
+                // try a chime to confirm
+                playChime();
+                enableSoundBtn.style.display = 'none';
+            });
+        }
+
+        // Start FOMO safely after small delay and unlock audio on gesture
+        unlockAudioOnGesture();
+        setTimeout(startFomoSchedule, 1500);
+
+        // Extra triggers / demo behavior tied to Reserve buttons
+        const reserveCTA = document.getElementById('reserve-cta');
+        const stickyBuy = document.getElementById('sticky-buy');
+        function demoBuyAndRedirect(e) {
+            // show India popup quickly
+            const ev = randomBuyerEvent(true);
+            showBuyerPopup(ev, 2500);
+            // user can set href on these anchors to your payment link
+            // allow default anchor behavior to continue (opening Cashfree link)
+        }
+        if (reserveCTA) reserveCTA.addEventListener('click', demoBuyAndRedirect);
+        if (stickyBuy) stickyBuy.addEventListener('click', demoBuyAndRedirect);
+
+        // Optional: when stock very low show extra alerts
+        setInterval(() => {
+            if (stock <= 6 && Math.random() < 0.35) {
+                showBuyerPopup(randomBuyerEvent(true), 3200);
+            }
+        }, 9000);
+
+        // Pause/resume FOMO on visibility change
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (fomoTimerRef) clearTimeout(fomoTimerRef);
+            } else {
+                setTimeout(startFomoSchedule, 800);
+            }
+        });
+
+        // Double-click to toggle FOMO on/off
+        let fomoEnabled = true;
+        document.addEventListener('dblclick', () => {
+            fomoEnabled = !fomoEnabled;
+            if (!fomoEnabled) {
+                if (fomoTimerRef) clearTimeout(fomoTimerRef);
+                document.querySelectorAll('.fomo-popup').forEach(p => hidePopup(p, true));
+            } else {
+                startFomoSchedule();
+            }
+            // short toast
+            const flash = document.createElement('div');
+            flash.style.position='fixed'; flash.style.left='50%'; flash.style.top='85%';
+            flash.style.transform='translateX(-50%)'; flash.style.padding='8px 12px';
+            flash.style.background='#222'; flash.style.color='#fff'; flash.style.borderRadius='8px';
+            flash.style.boxShadow='0 4px 14px rgba(0,0,0,.2)'; flash.style.zIndex='9999';
+            flash.textContent = fomoEnabled ? 'Live popups: ON' : 'Live popups: OFF';
+            document.body.appendChild(flash);
+            setTimeout(()=>flash.remove(),900);
+        });
+
+        // Accessibility: aria-live updates for stock changes
+        const stockLeft = document.getElementById('stock-left');
+        const observer = new MutationObserver(() => {
+            if (stockLeft) stockLeft.setAttribute('aria-live', 'polite');
+        });
+        if (stockLeft) observer.observe(stockLeft, {childList:true, subtree:true});
+
+        // Expose a debug function to fire a popup from console
+        window.__debugFomo = function(country='in') {
+            showBuyerPopup(randomBuyerEvent(country==='in'), 4000);
+        };
+
+    })();
+    </script>
+</body>
+</html>
